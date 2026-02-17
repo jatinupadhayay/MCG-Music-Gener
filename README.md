@@ -32,7 +32,7 @@
 <p align="center">   
   <img src="https://user-images.githubusercontent.com/81585804/204538070-b036f85f-a95b-4a92-858c-d64687081f1a.png" alt="The Classes of GTZAN "width="45%" height="45%">
 </p>
- <p align="center"> <em>The Classes of GTZAN (Image by Author)</em> </p><br>
+ <p align="center"> <em>The Classes of GTZAN</em> </p><br>
 
 
 
@@ -50,7 +50,7 @@ librosa.feature.mfcc(y, sample_rate, n_mfcc=13, n_fft=2048, hop_length=512)
 <h2 id="deep_learning"> :desktop_computer: DEEP LEARNING</h2>
 <p align="justify">Various architectures were built for training. Some of these are ANN, Vanilla LSTM, Stacked LSTM and various CNN architectures. The best was CNN architecture. Later the model was strengthened with regularizer, normalization etc. In short, the model consisted of <em>three Convolutional Layers</em> and an <em>output layer</em>. Pooling Layer and Normalization Layers follow Conv Layer. The accuracy of the model on the test dataset is almost <strong>80%</strong>. The model architecture can be seen below.</p>
   <img src="https://user-images.githubusercontent.com/81585804/204745883-6e15c799-f11e-4439-a034-09e208442ea6.png" alt="Model Architecture" height="100px;">
- <p align="center"> <em>Model Architecture (Image by Author)</em> </p><br>
+ <p align="center"> <em>Model Architecture</em> </p><br>
  
  
  
@@ -91,7 +91,7 @@ CREATE TABLE contacts (
 1.Fork this repository.
 
  ```console
-git clone https://github.com/MelihGulum/Music-Genre-Classification.git
+git clone https://github.com/jatinupadhayay/MCG-Music-Gener.git
 ```
 
 2.Load the dependencies of the project

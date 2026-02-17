@@ -1,33 +1,107 @@
 <head>
   <meta charset="UTF-8">
-    <link rel="icon" href="static/img/ai.ico" type="image/gif">
-    <link rel="stylesheet" href="static/css/prediction.css">
-    <meta name="viewport" content="widht=device-width, initial-scale=1.0">
-
-
+  <link rel="icon" href="{{ url_for('static', filename='img/ai.ico') }}" type="image/gif">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/prediction.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
-{%extends 'base.html'%}
+{% extends 'base.html' %}
 
-    {% block title %}
+{% block title %}
 {{ title }}
 {% endblock %}
 
 {% block content %}
 
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for message in messages %}
+        <div class="flash-message">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
 
-</head>
-    <!--<p style="text-align:center;font-size:30px"> 1.Prediction is : {{prediction}} %{{probability}}</p>
-    <p style="text-align:center;font-size:30px"> 2.Prediction is : {{second_prediction}} %{{second_probability}}</p>
-    <p style="text-align:center;font-size:30px"> 3.Prediction is : {{third_prediction}} %{{third_probability}}</p>
-    -->
-    <table class="center">
+<!-- Upload Form -->
+<div class="upload-container">
+  <h2>Upload Audio File for Genre Classification</h2>
+  <form method="POST" action="/prediction" enctype="multipart/form-data" class="upload-form">
+    <div class="form-group">
+      <label for="audio_file">Select Audio File (WAV, MP3):</label>
+      <input type="file" name="audio_file" id="audio_file" accept=".wav,.mp3,.ogg,.flac" required>
+      <small>Supported formats: WAV, MP3, OGG, FLAC</small>
+    </div>
+    <button type="submit" class="submit-btn">Predict Genre</button>
+  </form>
+</div>
 
-    <tr><td>1. {{prediction}}</td><td>%{{probability}}</td></tr>
-    <tr><td>2. {{second_prediction}}</td><td>%{{second_probability}}</td></tr>
-    <tr><td>3. {{third_prediction}}</td><td>%{{third_probability}}</td></tr>
-    </table>
+<!-- Results Section (only show if predictions exist) -->
+{% if prediction %}
+<div class="results-container">
+  <h3>Prediction Results:</h3>
+  <table class="center">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Genre</th>
+        <th>Confidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="top-prediction">
+        <td>1</td>
+        <td>{{ prediction }}</td>
+        <td>{{ probability }}%</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>{{ second_prediction }}</td>
+        <td>{{ second_probability }}%</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>{{ third_prediction }}</td>
+        <td>{{ third_probability }}%</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <!-- Try Another Button -->
+  <div class="try-another">
+    <button onclick="window.location.href='/prediction'" class="another-btn">Analyze Another Song</button>
+  </div>
+</div>
+{% endif %}
+
+
+<div class="audio-preview" style="display: none;">
+  <h4>Audio Preview:</h4>
+  <audio controls id="audioPlayer">
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+
 <br><br><br><br><br><br><br><br><br><br><br><br><br>
 <br><br><br><br><br><br>
-{%include 'counter.html'%}
+
+{% include 'counter.html' %}
+
+<!-- JavaScript for file preview (optional) -->
+<script>
+document.getElementById('audio_file').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (file) {
+    // You can add audio preview functionality here
+    console.log('File selected:', file.name);
+    
+    // Optional: Show file info
+    const fileSize = (file.size / 1024 / 1024).toFixed(2);
+    console.log('File size:', fileSize, 'MB');
+  }
+});
+</script>
+
 {% endblock %}
